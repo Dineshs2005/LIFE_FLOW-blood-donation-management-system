@@ -1,0 +1,6 @@
+{
+  "name": "LifeFlow – Blood Donation & Hospital Blood Bank System",
+  "description": "Centralized healthcare management platform connecting voluntary blood donors, hospitals, and blood bank administrators with unit-level inventory tracking, clinical allocation workflows, and analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,32 @@
+# Dependencies & Build Outputs
+node_modules/
+dist/
+server.js
+.vite/
+*.local
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Java / Maven / Spring Boot
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+*.class
+*.jar
+*.war
+*.ear
+*.log
+
+# IDE & OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Runtime Database
+*.db
+*.sqlite
+*.sqlite-journal

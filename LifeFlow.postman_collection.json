@@ -1,0 +1,363 @@
+{
+  "info": {
+    "name": "LifeFlow Blood Bank API",
+    "_postman_id": "83410dd2-lifeflow-collection",
+    "description": "Complete REST API collection for LifeFlow – Blood Donation and Hospital Blood Bank Management System.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Authentication",
+      "item": [
+        {
+          "name": "Register Donor",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/register/donor",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Kavya Menon\",\n  \"email\": \"kavya@lifeflow.org\",\n  \"password\": \"Donor@123\",\n  \"bloodGroup\": \"O+\",\n  \"phone\": \"+1-555-0144\",\n  \"dateOfBirth\": \"1997-08-12\",\n  \"weightKg\": 61.0,\n  \"city\": \"Austin\",\n  \"address\": \"240 Lakeway Blvd\",\n  \"hasRecentIllness\": false,\n  \"hasChronicCondition\": false\n}"
+            }
+          }
+        },
+        {
+          "name": "Register Hospital",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/register/hospital",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Dr. Alan Grant\",\n  \"email\": \"northside@lifeflow.org\",\n  \"password\": \"Hospital@123\",\n  \"hospitalName\": \"Northside Trauma Hospital\",\n  \"licenseNumber\": \"LIC-TX-2099\",\n  \"phone\": \"+1-555-9900\",\n  \"city\": \"Austin\",\n  \"address\": \"900 North Medical Loop\",\n  \"contactPerson\": \"Dr. Alan Grant\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login (Admin / Donor / Hospital)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@lifeflow.org\",\n  \"password\": \"Admin@123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Current User (/auth/me)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/auth/me"
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Donors",
+      "item": [
+        {
+          "name": "Search Donors (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/donors?page=0&size=12"
+          }
+        },
+        {
+          "name": "Get My Donor Profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/donors/me"
+          }
+        },
+        {
+          "name": "Update My Donor Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/donors/me",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Aarav Sharma\",\n  \"bloodGroup\": \"O+\",\n  \"phone\": \"+1-555-0101\",\n  \"weightKg\": 72.0,\n  \"city\": \"Austin\",\n  \"address\": \"410 Cedar Medical Plaza\",\n  \"hasRecentIllness\": false,\n  \"hasChronicCondition\": false\n}"
+            }
+          }
+        },
+        {
+          "name": "Get My Verified Donations",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/donors/me/donations"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Hospitals",
+      "item": [
+        {
+          "name": "List Hospitals (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/hospitals"
+          }
+        },
+        {
+          "name": "Approve Hospital Registration (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/hospitals/11/approval",
+            "body": { "mode": "raw", "raw": "{\n  \"approvalStatus\": \"APPROVED\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Donation Appointments",
+      "item": [
+        {
+          "name": "Schedule Appointment (Donor)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/appointments",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"scheduledAt\": \"2027-01-15T10:30:00\",\n  \"centerName\": \"LifeFlow Central Blood Bank\",\n  \"notes\": \"Morning voluntary donation\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get My Appointments (Donor)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/appointments/me"
+          }
+        },
+        {
+          "name": "Complete & Verify Donation (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/appointments/1/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"COMPLETED\",\n  \"hemoglobinLevel\": 14.1,\n  \"volumeMl\": 450,\n  \"storageLocation\": \"Cold Bank A-1\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Cancel Pending Appointment (Donor)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/appointments/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Blood Inventory",
+      "item": [
+        {
+          "name": "Public Blood Availability Summary",
+          "request": { "method": "GET", "url": "{{baseUrl}}/inventory/summary" }
+        },
+        {
+          "name": "Search Blood Units",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/inventory?page=0&size=15"
+          }
+        },
+        {
+          "name": "Add Blood Unit (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/inventory",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unitCode\": \"LF-99001\",\n  \"bloodGroup\": \"O-\",\n  \"volumeMl\": 450,\n  \"collectionDate\": \"2026-12-13\",\n  \"expirationDate\": \"2027-01-24\",\n  \"storageLocation\": \"Cold Bank A-2\",\n  \"verified\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Low Stock Alerts",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/inventory/low-stock"
+          }
+        },
+        {
+          "name": "Get Expiring Units",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/inventory/expiring"
+          }
+        },
+        {
+          "name": "Educational Compatibility Matrix",
+          "request": { "method": "GET", "url": "{{baseUrl}}/inventory/compatibility" }
+        }
+      ]
+    },
+    {
+      "name": "6. Blood Requests",
+      "item": [
+        {
+          "name": "Submit Blood Request (Hospital)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/requests",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bloodGroup\": \"O+\",\n  \"unitsRequested\": 2,\n  \"urgency\": \"URGENT\",\n  \"patientReference\": \"PAT-8821\",\n  \"clinicalIndication\": \"Emergency trauma care\",\n  \"requiredByDate\": \"2026-12-15\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List All Requests (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/requests"
+          }
+        },
+        {
+          "name": "Approve & Reserve Units (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/requests/1/approve",
+            "body": { "mode": "raw", "raw": "{\n  \"clinicalVerificationNotes\": \"Units reserved pending crossmatch\"\n}" }
+          }
+        },
+        {
+          "name": "Issue Reserved Units (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/requests/1/issue",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"crossmatchVerified\": true,\n  \"clinicalVerificationNotes\": \"Major crossmatch compatible; antibody screen negative\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Reject Request (Admin)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/requests/2/reject",
+            "body": { "mode": "raw", "raw": "{\n  \"rejectionReason\": \"Incomplete patient crossmatch sample\"\n}" }
+          }
+        },
+        {
+          "name": "Cancel Request & Release Stock",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/requests/1/cancel"
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Dashboards, Notifications & Reports",
+      "item": [
+        {
+          "name": "Admin Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/dashboard/admin"
+          }
+        },
+        {
+          "name": "Donor Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/dashboard/donor"
+          }
+        },
+        {
+          "name": "Hospital Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/dashboard/hospital"
+          }
+        },
+        {
+          "name": "Get Notifications",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/notifications"
+          }
+        },
+        {
+          "name": "Export Inventory CSV",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/reports/inventory/csv"
+          }
+        }
+      ]
+    }
+  ]
+}
